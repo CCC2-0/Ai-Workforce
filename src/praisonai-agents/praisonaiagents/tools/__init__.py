@@ -123,6 +123,15 @@ TOOL_MAPPINGS = {
     'TavilyTools': ('.tavily_tools', 'TavilyTools'),
     'tavily_tools': ('.tavily_tools', None),
     
+    # Seedance 2.5 text-to-video via Higgsfield (requires HF_KEY)
+    'seedance': ('.seedance_tools', None),
+    'seedance_generate_video': ('.seedance_tools', None),
+    'seedance_create_draft': ('.seedance_tools', None),
+    'seedance_finalize_draft': ('.seedance_tools', None),
+    'seedance_video_status': ('.seedance_tools', None),
+    'estimate_seedance_cost': ('.seedance_tools', None),
+    'SeedanceTools': ('.seedance_tools', 'SeedanceTools'),
+
     # You.com Tools (requires YDC_API_KEY)
     'ydc': ('.youdotcom_tools', None),
     'ydc_search': ('.youdotcom_tools', None),
@@ -402,7 +411,7 @@ def __getattr__(name: str) -> Any:
     module_path, class_name = TOOL_MAPPINGS[name]
     
     # Return class itself (not instance) for TavilyTools, YouTools, ExaTools, Crawl4AITools
-    if name in ('TavilyTools', 'YouTools', 'ExaTools', 'Crawl4AITools', 'SessionTools'):
+    if name in ('TavilyTools', 'YouTools', 'ExaTools', 'Crawl4AITools', 'SessionTools', 'SeedanceTools'):
         module = import_module(module_path, __package__)
         return getattr(module, class_name)
     

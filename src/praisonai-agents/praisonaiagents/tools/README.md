@@ -197,6 +197,13 @@ Ask yourself these questions:
 - Operations are related (all about stocks)
 - Manages connections efficiently
 
+### Seedance 2.5 Video Tool (Function-Based, `seedance_tools.py`)
+- Text-to-video with ByteDance Seedance 2.5 on the Higgsfield API, 4–30 seconds, 480p/720p/1080p
+- Needs `HF_KEY` (or `HF_CREDENTIALS`) set to `KEY_ID:KEY_SECRET`; no extra packages
+- `seedance_generate_video`, plus a draft workflow: `seedance_create_draft` (480p preview) → `seedance_finalize_draft` (1080p)
+- `seedance_video_status` checks a request; `estimate_seedance_cost` gives the USD price before you spend it
+- Example: `examples/tools/seedance_video_agent.py`
+
 ## Getting Started
 
 1. **Choose Your Approach** based on the guidelines above
