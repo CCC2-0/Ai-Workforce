@@ -204,6 +204,12 @@ Ask yourself these questions:
 - `seedance_video_status` checks a request; `estimate_seedance_cost` gives the USD price before you spend it
 - Example: `examples/tools/seedance_video_agent.py`
 
+### Genjutsu Motion Transfer Tool (Function-Based, `genjutsu_tools.py`)
+- Swaps a video's characters, location or style while keeping its motion (Higgsfield `genjutsu/motion-transfer/v1.0`)
+- `genjutsu_motion_transfer(video_url, image_urls, prompt="", resolution="720p")`: source video ≥4 s (trimmed to 30 s), 1–8 reference images
+- `genjutsu_video_status` checks a request; `estimate_genjutsu_cost(source_seconds, resolution)` gives the USD price
+- Same `HF_KEY` and shared client (`_higgsfield.py`) as the Seedance tool
+
 ## Getting Started
 
 1. **Choose Your Approach** based on the guidelines above

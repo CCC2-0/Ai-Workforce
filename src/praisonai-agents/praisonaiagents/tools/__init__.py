@@ -132,6 +132,13 @@ TOOL_MAPPINGS = {
     'estimate_seedance_cost': ('.seedance_tools', None),
     'SeedanceTools': ('.seedance_tools', 'SeedanceTools'),
 
+    # Genjutsu motion transfer via Higgsfield (requires HF_KEY)
+    'genjutsu': ('.genjutsu_tools', None),
+    'genjutsu_motion_transfer': ('.genjutsu_tools', None),
+    'genjutsu_video_status': ('.genjutsu_tools', None),
+    'estimate_genjutsu_cost': ('.genjutsu_tools', None),
+    'GenjutsuTools': ('.genjutsu_tools', 'GenjutsuTools'),
+
     # You.com Tools (requires YDC_API_KEY)
     'ydc': ('.youdotcom_tools', None),
     'ydc_search': ('.youdotcom_tools', None),
@@ -411,7 +418,7 @@ def __getattr__(name: str) -> Any:
     module_path, class_name = TOOL_MAPPINGS[name]
     
     # Return class itself (not instance) for TavilyTools, YouTools, ExaTools, Crawl4AITools
-    if name in ('TavilyTools', 'YouTools', 'ExaTools', 'Crawl4AITools', 'SessionTools', 'SeedanceTools'):
+    if name in ('TavilyTools', 'YouTools', 'ExaTools', 'Crawl4AITools', 'SessionTools', 'SeedanceTools', 'GenjutsuTools'):
         module = import_module(module_path, __package__)
         return getattr(module, class_name)
     

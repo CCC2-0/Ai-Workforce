@@ -30,3 +30,14 @@ agent = Agent(
 
 if __name__ == "__main__":
     agent.start("Draft an 8 second vertical video of a barista pouring latte art at sunrise.")
+
+
+# Restyle an existing clip, keeping its motion, with Genjutsu:
+#
+#     from praisonaiagents.tools import genjutsu_motion_transfer
+#     restyled = genjutsu_motion_transfer(
+#         video_url="https://example.com/dance.mp4",      # 4-30 s source
+#         image_urls=["https://example.com/robot.png"],   # 1-8 references
+#         prompt="The dancer becomes a chrome robot on a neon rooftop",
+#     )
+#     print(restyled.get("video_url") or restyled["error"])
